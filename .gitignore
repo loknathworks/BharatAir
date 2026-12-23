@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Raw / processed datasets (rebuilt with: python -m src.train_model --download)
+data/raw/*.csv
+data/processed/*.csv
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Trained artifacts are kept so the deployed app can forecast immediately.
+# Uncomment the next line only if you do not want model binaries in Git.
+# models/saved_model/*.joblib
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Legacy static prototype is kept for reference only.
+legacy_web/
+
+# Desktop build output (rebuild with: .\build_exe.ps1)
+dist/
+build/

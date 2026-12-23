@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BharatAir | Indian Air Quality Forecasting</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <div class="logo">
+        🌿 Bharat<span>Air</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#forecast">Forecast</a>
+        <a href="#cities">Cities</a>
+        <a href="#purifier">Air Purifier</a>
+        <a href="#about">About</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="small-heading">
+            INDIA AIR QUALITY MONITORING PLATFORM
+        </span>
+
+        <h1>
+            Breathe Better.<br>
+            <span>Live Healthier.</span>
+        </h1>
+
+        <p>
+            Monitor India's air quality, explore pollution
+            levels and forecast environmental conditions
+            across major Indian cities.
+        </p>
+
+        <a href="#dashboard" class="primary-btn">
+            Explore Dashboard →
+        </a>
+
+    </div>
+
+    <div class="hero-card">
+
+        <h3>🌍 Environmental Awareness</h3>
+
+        <h2>Clean Air</h2>
+
+        <p>
+            Better air quality means a healthier
+            environment for everyone.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+
+<section class="section" id="dashboard">
+
+    <div class="section-title">
+
+        <span>REAL-TIME MONITORING</span>
+
+        <h2>Air Quality Dashboard</h2>
+
+        <p>
+            Search an Indian city to view its latest
+            model-based pollutant information.
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-container">
+
+        <input
+            type="text"
+            id="cityInput"
+            placeholder="Enter city name (e.g. Indore)"
+            list="citySuggestions"
+        >
+
+        <datalist id="citySuggestions">
+            <option value="Delhi">
+            <option value="Mumbai">
+            <option value="Bhopal">
+            <option value="Indore">
+            <option value="Pune">
+            <option value="Jaipur">
+            <option value="Kolkata">
+            <option value="Chennai">
+            <option value="Bengaluru">
+            <option value="Hyderabad">
+            <option value="Lucknow">
+            <option value="Ahmedabad">
+        </datalist>
+
+        <button onclick="searchCity()">
+            Search City
+        </button>
+
+    </div>
+
+    <p id="status" class="status">
+        Search a city to load air quality information.
+    </p>
+
+
+    <!-- CITY INFORMATION -->
+
+    <div class="city-heading">
+
+        <h3 id="cityName">India – Select a City</h3>
+
+        <span id="updateTime">Waiting for data</span>
+
+    </div>
+
+
+    <!-- AQI CARD -->
+
+    <div class="aqi-container">
+
+        <div class="aqi-main">
+
+            <span>PM2.5 CONCENTRATION</span>
+
+            <h1 id="pm25">--</h1>
+
+            <p>µg/m³</p>
+
+            <h3 id="aqiStatus">No data available</h3>
+
+        </div>
+
+        <div class="aqi-details">
+
+            <h3>Pollution Information</h3>
+
+            <p>
+                This reading represents PM2.5 concentration,
+                not the official Indian AQI value.
+            </p>
+
+            <div class="aqi-bar">
+                <div class="bar-fill" id="barFill"></div>
+            </div>
+
+            <div class="bar-labels">
+                <span>Lower</span>
+                <span>Higher</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- POLLUTANT CARDS -->
+
+    <div class="pollutant-grid">
+
+        <div class="pollutant-card">
+            <span>PM10</span>
+            <h2 id="pm10">--</h2>
+            <p>µg/m³</p>
+        </div>
+
+        <div class="pollutant-card">
+            <span>Carbon Monoxide</span>
+            <h2 id="co">--</h2>
+            <p>µg/m³</p>
+        </div>
+
+        <div class="pollutant-card">
+            <span>Nitrogen Dioxide</span>
+            <h2 id="no2">--</h2>
+            <p>µg/m³</p>
+        </div>
+
+        <div class="pollutant-card">
+            <span>Ozone</span>
+            <h2 id="ozone">--</h2>
+            <p>µg/m³</p>
+        </div>
+
+        <div class="pollutant-card">
+            <span>Sulphur Dioxide</span>
+            <h2 id="so2">--</h2>
+            <p>µg/m³</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FORECAST SECTION -->
+
+<section class="section forecast-section" id="forecast">
+
+    <div class="section-title">
+
+        <span>PREDICTIVE MONITORING</span>
+
+        <h2>5-Day Air Quality Forecast</h2>
+
+        <p>
+            View upcoming PM2.5 pollution trends.
+        </p>
+
+    </div>
+
+    <div class="forecast-grid" id="forecastGrid">
+
+        <p>Search a city to view its forecast.</p>
+
+    </div>
+
+    <div class="chart-container">
+
+        <h3>PM2.5 Forecast Trend</h3>
+
+        <canvas id="forecastChart"></canvas>
+
+    </div>
+
+</section>
+
+
+<!-- CITY SECTION -->
+
+<section class="section" id="cities">
+
+    <div class="section-title">
+
+        <span>INDIA MONITORING</span>
+
+        <h2>Explore Indian Cities</h2>
+
+        <p>
+            Select a city to check its air quality.
+        </p>
+
+    </div>
+
+
+    <div class="city-grid">
+
+        <div class="city-card" onclick="selectCity('Delhi')">
+            <h3>🏙️ Delhi</h3>
+            <p>National Capital</p>
+        </div>
+
+        <div class="city-card" onclick="selectCity('Mumbai')">
+            <h3>🌆 Mumbai</h3>
+            <p>Maharashtra</p>
+        </div>
+
+        <div class="city-card" onclick="selectCity('Indore')">
+            <h3>🌳 Indore</h3>
+            <p>Madhya Pradesh</p>
+        </div>
+
+        <div class="city-card" onclick="selectCity('Bhopal')">
+            <h3>🏞️ Bhopal</h3>
+            <p>Madhya Pradesh</p>
+        </div>
+
+        <div class="city-card" onclick="selectCity('Bengaluru')">
+            <h3>🌿 Bengaluru</h3>
+            <p>Karnataka</p>
+        </div>
+
+        <div class="city-card" onclick="selectCity('Chennai')">
+            <h3>🌊 Chennai</h3>
+            <p>Tamil Nadu</p>
+        </div>
+
+        <div class="city-card" onclick="selectCity('Kolkata')">
+            <h3>🏛️ Kolkata</h3>
+            <p>West Bengal</p>
+        </div>
+
+        <div class="city-card" onclick="selectCity('Jaipur')">
+            <h3>🏰 Jaipur</h3>
+            <p>Rajasthan</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AIR PURIFIER SECTION -->
+
+<section class="section purifier-section" id="purifier">
+
+    <div class="section-title">
+
+        <span>HEALTHIER INDOOR ENVIRONMENT</span>
+
+        <h2>Air Purifier Guide</h2>
+
+        <p>
+            Learn about different air purification technologies.
+        </p>
+
+    </div>
+
+
+    <div class="purifier-grid">
+
+        <div class="purifier-card">
+            <div class="purifier-icon">🌬️</div>
+            <h3>HEPA Filter</h3>
+            <p>
+                Helps capture fine airborne particles,
+                including PM2.5.
+            </p>
+        </div>
+
+        <div class="purifier-card">
+            <div class="purifier-icon">🧪</div>
+            <h3>Activated Carbon</h3>
+            <p>
+                Helps reduce many gases, unwanted
+                odours and VOCs.
+            </p>
+        </div>
+
+        <div class="purifier-card">
+            <div class="purifier-icon">🍃</div>
+            <h3>Pre-Filter</h3>
+            <p>
+                Captures larger particles such as dust,
+                hair and lint.
+            </p>
+        </div>
+
+        <div class="purifier-card">
+            <div class="purifier-icon">🏠</div>
+            <h3>Room Selection</h3>
+            <p>
+                Check CADR, room size, noise level
+                and replacement filter costs.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HEALTH ADVISORY -->
+
+<section class="section health-section">
+
+    <div class="section-title">
+
+        <span>ENVIRONMENTAL AWARENESS</span>
+
+        <h2>Air Quality Health Advisory</h2>
+
+    </div>
+
+    <div class="health-grid">
+
+        <div class="health-card">
+            <h3>Good</h3>
+            <p>Air quality is generally satisfactory.</p>
+        </div>
+
+        <div class="health-card">
+            <h3>Satisfactory</h3>
+            <p>Unusually sensitive people may need to take care.</p>
+        </div>
+
+        <div class="health-card">
+            <h3>Moderate</h3>
+            <p>Sensitive people should consider reducing prolonged outdoor exertion.</p>
+        </div>
+
+        <div class="health-card">
+            <h3>Poor</h3>
+            <p>Reduce prolonged outdoor exertion, especially if sensitive.</p>
+        </div>
+
+        <div class="health-card">
+            <h3>Very Poor</h3>
+            <p>Limit outdoor exposure and follow official health advisories.</p>
+        </div>
+
+        <div class="health-card">
+            <h3>Severe</h3>
+            <p>Follow local authority guidance and avoid unnecessary outdoor exposure.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section about-section" id="about">
+
+    <h2>About BharatAir</h2>
+
+    <p>
+        BharatAir is an Indian air quality forecasting
+        and environmental awareness platform.
+
+        Its purpose is to provide information about
+        pollution levels, pollutant concentrations,
+        air quality forecasts and air purification.
+
+        The platform helps users understand environmental
+        conditions and make informed decisions.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>🌿 BharatAir</h2>
+
+    <p>Cleaner Air | Better Awareness | Healthier India</p>
+
+    <p>
+        Forecast data: Open-Meteo.
+        Not an official CPCB AQI service.
+    </p>
+
+    <p>© 2026 BharatAir | Educational Project</p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
