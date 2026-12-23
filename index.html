@@ -1,476 +1,576 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>BharatAir | Indian Air Quality Forecasting</title>
-
-    <link rel="stylesheet" href="style.css">
-
+    <title>Bharat AI | Live Air Quality for Indian Cities</title>
+    <meta name="description"
+        content="Bharat AI is a live air-quality dashboard for Indian cities: calculated CPCB-style AQI, pollutant readings, a 5-day PM2.5 outlook, and plain-language health guidance.">
+    <meta name="theme-color" content="#071816">
+    <meta property="og:title" content="Bharat AI | Breathe with foresight">
+    <meta property="og:description" content="Live air-quality monitoring and a 5-day PM2.5 outlook for Indian cities.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/bharat_ai.ico" sizes="any">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#dashboard">Skip to dashboard</a>
 
-<!-- NAVIGATION -->
+    <header class="site-header" id="top">
+        <div class="nav-shell">
+            <a class="brand" href="#top" aria-label="Bharat AI home">
+                <img src="assets/bharat_ai_icon_1024.png" alt="" width="40" height="40">
+                <span>Bharat<span class="brand-accent">AI</span></span>
+            </a>
 
-<header class="navbar">
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu"
+                aria-controls="primaryNav" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
 
-    <div class="logo">
-        🌿 Bharat<span>Air</span>
-    </div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#dashboard">Dashboard</a>
-        <a href="#forecast">Forecast</a>
-        <a href="#cities">Cities</a>
-        <a href="#purifier">Air Purifier</a>
-        <a href="#about">About</a>
-    </nav>
-
-</header>
-
-
-<!-- HERO SECTION -->
-
-<section class="hero" id="home">
-
-    <div class="hero-content">
-
-        <span class="small-heading">
-            INDIA AIR QUALITY MONITORING PLATFORM
-        </span>
-
-        <h1>
-            Breathe Better.<br>
-            <span>Live Healthier.</span>
-        </h1>
-
-        <p>
-            Monitor India's air quality, explore pollution
-            levels and forecast environmental conditions
-            across major Indian cities.
-        </p>
-
-        <a href="#dashboard" class="primary-btn">
-            Explore Dashboard →
-        </a>
-
-    </div>
-
-    <div class="hero-card">
-
-        <h3>🌍 Environmental Awareness</h3>
-
-        <h2>Clean Air</h2>
-
-        <p>
-            Better air quality means a healthier
-            environment for everyone.
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- DASHBOARD -->
-
-<section class="section" id="dashboard">
-
-    <div class="section-title">
-
-        <span>REAL-TIME MONITORING</span>
-
-        <h2>Air Quality Dashboard</h2>
-
-        <p>
-            Search an Indian city to view its latest
-            model-based pollutant information.
-        </p>
-
-    </div>
-
-
-    <!-- SEARCH -->
-
-    <div class="search-container">
-
-        <input
-            type="text"
-            id="cityInput"
-            placeholder="Enter city name (e.g. Indore)"
-            list="citySuggestions"
-        >
-
-        <datalist id="citySuggestions">
-            <option value="Delhi">
-            <option value="Mumbai">
-            <option value="Bhopal">
-            <option value="Indore">
-            <option value="Pune">
-            <option value="Jaipur">
-            <option value="Kolkata">
-            <option value="Chennai">
-            <option value="Bengaluru">
-            <option value="Hyderabad">
-            <option value="Lucknow">
-            <option value="Ahmedabad">
-        </datalist>
-
-        <button onclick="searchCity()">
-            Search City
-        </button>
-
-    </div>
-
-    <p id="status" class="status">
-        Search a city to load air quality information.
-    </p>
-
-
-    <!-- CITY INFORMATION -->
-
-    <div class="city-heading">
-
-        <h3 id="cityName">India – Select a City</h3>
-
-        <span id="updateTime">Waiting for data</span>
-
-    </div>
-
-
-    <!-- AQI CARD -->
-
-    <div class="aqi-container">
-
-        <div class="aqi-main">
-
-            <span>PM2.5 CONCENTRATION</span>
-
-            <h1 id="pm25">--</h1>
-
-            <p>µg/m³</p>
-
-            <h3 id="aqiStatus">No data available</h3>
-
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
+                <a href="#dashboard">Dashboard</a>
+                <a href="#forecast">Forecast</a>
+                <a href="#cities">Cities</a>
+                <a href="#guide">Air guide</a>
+                <a href="#about">About</a>
+                <a class="nav-cta" href="https://github.com/loknathworks/BharatAir#run-the-full-app">
+                    Full AI suite <span aria-hidden="true">↗</span>
+                </a>
+            </nav>
         </div>
+    </header>
 
-        <div class="aqi-details">
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+            <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
 
-            <h3>Pollution Information</h3>
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Live air-quality
+                        intelligence for India</p>
+                    <h1>Breathe with <span>foresight.</span></h1>
+                    <p class="hero-lead">
+                        See what you are breathing in cities across India. Bharat AI turns live model-based
+                        pollutant readings into a clear AQI, a five-day outlook, and practical health guidance.
+                    </p>
 
-            <p>
-                This reading represents PM2.5 concentration,
-                not the official Indian AQI value.
-            </p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#dashboard">
+                            Check your city
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                        </a>
+                        <a class="btn btn-ghost" href="https://github.com/loknathworks/BharatAir#run-the-full-app">
+                            Run the full AI suite
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
 
-            <div class="aqi-bar">
-                <div class="bar-fill" id="barFill"></div>
+                    <dl class="hero-stats" aria-label="Bharat AI at a glance">
+                        <div>
+                            <dt>12</dt>
+                            <dd>Indian cities</dd>
+                        </div>
+                        <div>
+                            <dt>6</dt>
+                            <dd>Pollutants tracked</dd>
+                        </div>
+                        <div>
+                            <dt>5-day</dt>
+                            <dd>PM2.5 outlook</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <aside class="hero-preview" aria-label="Live air-quality snapshot">
+                    <div class="preview-head">
+                        <div>
+                            <span class="mini-label">LIVE SNAPSHOT</span>
+                            <h2 id="heroCity">Indore</h2>
+                        </div>
+                        <span class="live-tag"><span class="pulse-dot" aria-hidden="true"></span> Live</span>
+                    </div>
+
+                    <div class="preview-main">
+                        <div class="mini-ring" id="heroRing" style="--value: 0; --ring-color: #34d8a4;">
+                            <div>
+                                <strong id="heroAqi">--</strong>
+                                <span>AQI</span>
+                            </div>
+                        </div>
+                        <div class="preview-meta">
+                            <span class="mini-label">CALCULATED CPCB-STYLE AQI</span>
+                            <h3 id="heroCategory">Loading live data…</h3>
+                            <p id="heroAdvice">Fetching the latest Open-Meteo reading for Indore.</p>
+                        </div>
+                    </div>
+
+                    <div class="preview-grid">
+                        <div>
+                            <span>PM2.5</span>
+                            <strong id="heroPm25">--</strong>
+                            <small>µg/m³</small>
+                        </div>
+                        <div>
+                            <span>PM10</span>
+                            <strong id="heroPm10">--</strong>
+                            <small>µg/m³</small>
+                        </div>
+                        <div>
+                            <span>Updated</span>
+                            <strong id="heroUpdated" class="preview-time">--</strong>
+                            <small id="heroUpdatedDate">local time</small>
+                        </div>
+                    </div>
+
+                    <p class="preview-note">Model-based readings. Not an official CPCB or state board bulletin.</p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="section" id="dashboard">
+            <div class="section-heading">
+                <span class="section-kicker">Live dashboard</span>
+                <h2>How is the air right now?</h2>
+                <p>Search any Indian city for a calculated CPCB-style AQI, pollutant breakdown, and health guidance.
+                </p>
             </div>
 
-            <div class="bar-labels">
-                <span>Lower</span>
-                <span>Higher</span>
+            <form class="search-panel" id="cityForm" autocomplete="off">
+                <div class="search-field">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.5-3.5" />
+                    </svg>
+                    <label class="sr-only" for="cityInput">Search for an Indian city</label>
+                    <input type="text" id="cityInput" name="city" placeholder="Enter an Indian city, e.g. Indore"
+                        list="citySuggestions" maxlength="60" autocapitalize="words" spellcheck="false">
+                </div>
+                <button class="btn btn-primary" id="searchButton" type="submit">Show air quality</button>
+            </form>
+
+            <datalist id="citySuggestions">
+                <option value="Delhi"></option>
+                <option value="Mumbai"></option>
+                <option value="Kolkata"></option>
+                <option value="Chennai"></option>
+                <option value="Bengaluru"></option>
+                <option value="Hyderabad"></option>
+                <option value="Pune"></option>
+                <option value="Ahmedabad"></option>
+                <option value="Jaipur"></option>
+                <option value="Lucknow"></option>
+                <option value="Bhopal"></option>
+                <option value="Indore"></option>
+            </datalist>
+
+            <div class="quick-picks" aria-label="Quick city picks">
+                <span>Quick picks</span>
+                <button type="button" class="chip" data-city="Delhi">Delhi</button>
+                <button type="button" class="chip" data-city="Mumbai">Mumbai</button>
+                <button type="button" class="chip" data-city="Indore">Indore</button>
+                <button type="button" class="chip" data-city="Bengaluru">Bengaluru</button>
             </div>
 
-        </div>
+            <div id="status" class="status-banner" role="status" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="statusText">Loading live air quality for Indore…</span>
+            </div>
 
-    </div>
+            <div id="errorBox" class="error-box" role="alert" hidden>
+                <div>
+                    <strong>We could not load live air quality.</strong>
+                    <p id="errorText">Check your internet connection and try again. Bharat AI never invents readings.
+                    </p>
+                </div>
+                <button type="button" class="btn btn-small" id="retryButton">Try again</button>
+            </div>
 
+            <div class="result-head">
+                <div>
+                    <span class="section-kicker">Current conditions</span>
+                    <h3 id="cityName">Indore, Madhya Pradesh</h3>
+                </div>
+                <div class="result-meta">
+                    <span id="updateTime">Waiting for live data</span>
+                    <span class="source-pill">Open-Meteo · CAMS model</span>
+                </div>
+            </div>
 
-    <!-- POLLUTANT CARDS -->
+            <div class="aqi-layout">
+                <article class="card aqi-card">
+                    <span class="card-label">CALCULATED CPCB-STYLE AQI</span>
 
-    <div class="pollutant-grid">
+                    <div class="aqi-display">
+                        <div class="aqi-gauge" id="aqiGauge" style="--value: 0; --ring-color: #34d8a4;" role="img"
+                            aria-label="Calculated AQI loading">
+                            <div class="aqi-gauge-inner">
+                                <strong id="aqiValue">--</strong>
+                                <span>out of 500</span>
+                            </div>
+                        </div>
 
-        <div class="pollutant-card">
-            <span>PM10</span>
-            <h2 id="pm10">--</h2>
-            <p>µg/m³</p>
-        </div>
+                        <div class="aqi-summary">
+                            <span class="category-pill" id="aqiCategory">Loading</span>
+                            <h4 id="aqiHeadline">Fetching live air quality…</h4>
+                            <p id="aqiMeta">Calculated from trailing 24-hour and 8-hour pollutant averages.</p>
+                        </div>
+                    </div>
 
-        <div class="pollutant-card">
-            <span>Carbon Monoxide</span>
-            <h2 id="co">--</h2>
-            <p>µg/m³</p>
-        </div>
+                    <div class="scale">
+                        <div class="scale-track" aria-hidden="true">
+                            <span class="scale-marker" id="scaleMarker"></span>
+                        </div>
+                        <div class="scale-labels" aria-hidden="true">
+                            <span>Good</span>
+                            <span>Satisfactory</span>
+                            <span>Moderate</span>
+                            <span>Poor</span>
+                            <span>Very poor</span>
+                            <span>Severe</span>
+                        </div>
+                    </div>
+                </article>
 
-        <div class="pollutant-card">
-            <span>Nitrogen Dioxide</span>
-            <h2 id="no2">--</h2>
-            <p>µg/m³</p>
-        </div>
+                <article class="card guidance-card">
+                    <span class="card-label">HEALTH &amp; CONTEXT</span>
+                    <h3 id="guidanceTitle">What this means for you</h3>
+                    <p id="guidanceText">Health guidance will appear here once live data loads.</p>
 
-        <div class="pollutant-card">
-            <span>Ozone</span>
-            <h2 id="ozone">--</h2>
-            <p>µg/m³</p>
-        </div>
+                    <div class="weather-row" aria-label="Current weather">
+                        <div>
+                            <span>Temperature</span>
+                            <strong id="tempValue">--</strong>
+                        </div>
+                        <div>
+                            <span>Humidity</span>
+                            <strong id="humidityValue">--</strong>
+                        </div>
+                        <div>
+                            <span>Wind</span>
+                            <strong id="windValue">--</strong>
+                        </div>
+                    </div>
 
-        <div class="pollutant-card">
-            <span>Sulphur Dioxide</span>
-            <h2 id="so2">--</h2>
-            <p>µg/m³</p>
-        </div>
+                    <p class="card-note">
+                        AQI is calculated in your browser from trailing pollutant averages using CPCB-style
+                        breakpoints. It is informational, not an official CPCB/SPCB bulletin or medical advice.
+                    </p>
+                </article>
+            </div>
 
-    </div>
+            <div class="subsection-head">
+                <h3>Pollutant breakdown</h3>
+                <span>Current concentration and pollutant sub-index</span>
+            </div>
 
-</section>
+            <div class="pollutant-grid">
+                <article class="pollutant-card" data-pollutant="pm25">
+                    <div class="pol-top">
+                        <span class="pol-symbol">PM<sub>2.5</sub></span>
+                        <span class="pol-sub" id="pm25Sub">SI --</span>
+                    </div>
+                    <strong id="pm25Value">--</strong>
+                    <span class="pol-unit">µg/m³</span>
+                    <div class="pol-bar" aria-hidden="true"><span id="pm25Bar"></span></div>
+                </article>
 
+                <article class="pollutant-card" data-pollutant="pm10">
+                    <div class="pol-top">
+                        <span class="pol-symbol">PM<sub>10</sub></span>
+                        <span class="pol-sub" id="pm10Sub">SI --</span>
+                    </div>
+                    <strong id="pm10Value">--</strong>
+                    <span class="pol-unit">µg/m³</span>
+                    <div class="pol-bar" aria-hidden="true"><span id="pm10Bar"></span></div>
+                </article>
 
-<!-- FORECAST SECTION -->
+                <article class="pollutant-card" data-pollutant="no2">
+                    <div class="pol-top">
+                        <span class="pol-symbol">NO<sub>2</sub></span>
+                        <span class="pol-sub" id="no2Sub">SI --</span>
+                    </div>
+                    <strong id="no2Value">--</strong>
+                    <span class="pol-unit">µg/m³</span>
+                    <div class="pol-bar" aria-hidden="true"><span id="no2Bar"></span></div>
+                </article>
 
-<section class="section forecast-section" id="forecast">
+                <article class="pollutant-card" data-pollutant="so2">
+                    <div class="pol-top">
+                        <span class="pol-symbol">SO<sub>2</sub></span>
+                        <span class="pol-sub" id="so2Sub">SI --</span>
+                    </div>
+                    <strong id="so2Value">--</strong>
+                    <span class="pol-unit">µg/m³</span>
+                    <div class="pol-bar" aria-hidden="true"><span id="so2Bar"></span></div>
+                </article>
 
-    <div class="section-title">
+                <article class="pollutant-card" data-pollutant="co">
+                    <div class="pol-top">
+                        <span class="pol-symbol">CO</span>
+                        <span class="pol-sub" id="coSub">SI --</span>
+                    </div>
+                    <strong id="coValue">--</strong>
+                    <span class="pol-unit">µg/m³</span>
+                    <div class="pol-bar" aria-hidden="true"><span id="coBar"></span></div>
+                </article>
 
-        <span>PREDICTIVE MONITORING</span>
+                <article class="pollutant-card" data-pollutant="o3">
+                    <div class="pol-top">
+                        <span class="pol-symbol">O<sub>3</sub></span>
+                        <span class="pol-sub" id="o3Sub">SI --</span>
+                    </div>
+                    <strong id="o3Value">--</strong>
+                    <span class="pol-unit">µg/m³</span>
+                    <div class="pol-bar" aria-hidden="true"><span id="o3Bar"></span></div>
+                </article>
+            </div>
+        </section>
 
-        <h2>5-Day Air Quality Forecast</h2>
+        <!-- FORECAST -->
+        <section class="section section-alt" id="forecast">
+            <div class="section-heading">
+                <span class="section-kicker">5-day outlook</span>
+                <h2>PM2.5 forecast</h2>
+                <p>Daily average PM2.5 from Open-Meteo's CAMS-based forecast model. These are atmospheric model
+                    projections, not the trained Bharat AI machine-learning forecast.</p>
+            </div>
 
-        <p>
-            View upcoming PM2.5 pollution trends.
-        </p>
+            <div class="forecast-grid" id="forecastGrid" aria-live="polite">
+                <div class="forecast-placeholder">Select a city above to load its five-day outlook.</div>
+            </div>
 
-    </div>
+            <div class="card chart-card">
+                <div class="chart-head">
+                    <div>
+                        <span class="card-label">PM2.5 TREND</span>
+                        <h3>Next five days</h3>
+                    </div>
+                    <span class="chart-unit">µg/m³</span>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="forecastChart" role="img" aria-label="Five-day PM2.5 forecast chart"></canvas>
+                </div>
+            </div>
 
-    <div class="forecast-grid" id="forecastGrid">
-
-        <p>Search a city to view its forecast.</p>
-
-    </div>
-
-    <div class="chart-container">
-
-        <h3>PM2.5 Forecast Trend</h3>
-
-        <canvas id="forecastChart"></canvas>
-
-    </div>
-
-</section>
-
-
-<!-- CITY SECTION -->
-
-<section class="section" id="cities">
-
-    <div class="section-title">
-
-        <span>INDIA MONITORING</span>
-
-        <h2>Explore Indian Cities</h2>
-
-        <p>
-            Select a city to check its air quality.
-        </p>
-
-    </div>
-
-
-    <div class="city-grid">
-
-        <div class="city-card" onclick="selectCity('Delhi')">
-            <h3>🏙️ Delhi</h3>
-            <p>National Capital</p>
-        </div>
-
-        <div class="city-card" onclick="selectCity('Mumbai')">
-            <h3>🌆 Mumbai</h3>
-            <p>Maharashtra</p>
-        </div>
-
-        <div class="city-card" onclick="selectCity('Indore')">
-            <h3>🌳 Indore</h3>
-            <p>Madhya Pradesh</p>
-        </div>
-
-        <div class="city-card" onclick="selectCity('Bhopal')">
-            <h3>🏞️ Bhopal</h3>
-            <p>Madhya Pradesh</p>
-        </div>
-
-        <div class="city-card" onclick="selectCity('Bengaluru')">
-            <h3>🌿 Bengaluru</h3>
-            <p>Karnataka</p>
-        </div>
-
-        <div class="city-card" onclick="selectCity('Chennai')">
-            <h3>🌊 Chennai</h3>
-            <p>Tamil Nadu</p>
-        </div>
-
-        <div class="city-card" onclick="selectCity('Kolkata')">
-            <h3>🏛️ Kolkata</h3>
-            <p>West Bengal</p>
-        </div>
-
-        <div class="city-card" onclick="selectCity('Jaipur')">
-            <h3>🏰 Jaipur</h3>
-            <p>Rajasthan</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- AIR PURIFIER SECTION -->
-
-<section class="section purifier-section" id="purifier">
-
-    <div class="section-title">
-
-        <span>HEALTHIER INDOOR ENVIRONMENT</span>
-
-        <h2>Air Purifier Guide</h2>
-
-        <p>
-            Learn about different air purification technologies.
-        </p>
-
-    </div>
-
-
-    <div class="purifier-grid">
-
-        <div class="purifier-card">
-            <div class="purifier-icon">🌬️</div>
-            <h3>HEPA Filter</h3>
-            <p>
-                Helps capture fine airborne particles,
-                including PM2.5.
+            <p class="footnote">
+                Forecast values can change as the underlying atmospheric model updates. The full Streamlit app adds
+                a trained Random Forest forecast for 24 hours, 48 hours, and up to 7 days with uncertainty bands.
             </p>
+        </section>
+
+        <!-- CITIES -->
+        <section class="section" id="cities">
+            <div class="section-heading">
+                <span class="section-kicker">Explore India</span>
+                <h2>Air quality across 12 cities</h2>
+                <p>Pick a city to load its live dashboard. You can also search for many other Indian cities above.</p>
+            </div>
+
+            <div class="city-grid">
+                <button type="button" class="city-card" data-city="Delhi">
+                    <span class="city-emoji" aria-hidden="true">🏙️</span>
+                    <span><strong>Delhi</strong><small>Delhi NCR</small></span>
+                    <span class="city-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="city-card" data-city="Mumbai">
+                    <span class="city-emoji" aria-hidden="true">🌆</span>
+                    <span><strong>Mumbai</strong><small>Maharashtra</small></span>
+                    <span class="city-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="city-card" data-city="Kolkata">
+                    <span class="city-emoji" aria-hidden="true">🏛️</span>
+                    <span><strong>Kolkata</strong><small>West Bengal</small></span>
+                    <span class="city-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="city-card" data-city="Chennai">
+                    <span class="city-emoji" aria-hidden="true">🌊</span>
+                    <span><strong>Chennai</strong><small>Tamil Nadu</small></span>
+                    <span class="city-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="city-card" data-city="Bengaluru">
+                    <span class="city-emoji" aria-hidden="true">🌿</span>
+                    <span><strong>Bengaluru</strong><small>Karnataka</small></span>
+                    <span class="city-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="city-card" data-city="Hyderabad">
+                    <span class="city-emoji" aria-hidden="true">🏰</span>
+                    <span><strong>Hyderabad</strong><small>Telangana</small></span>
+                    <span class="city-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="city-card" data-city="Pune">
+                    <span class="city-emoji" aria-hidden="true">🎓</span>
+                    <span><strong>Pune</strong><small>Maharashtra</small></span>
+                    <span class="city-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="city-card" data-city="Ahmedabad">
+                    <span class="city-emoji" aria-hidden="true">🧵</span>
+                    <span><strong>Ahmedabad</strong><small>Gujarat</small></span>
+                    <span class="city-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="city-card" data-city="Jaipur">
+                    <span class="city-emoji" aria-hidden="true">🏯</span>
+                    <span><strong>Jaipur</strong><small>Rajasthan</small></span>
+                    <span class="city-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="city-card" data-city="Lucknow">
+                    <span class="city-emoji" aria-hidden="true">🕌</span>
+                    <span><strong>Lucknow</strong><small>Uttar Pradesh</small></span>
+                    <span class="city-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="city-card" data-city="Bhopal">
+                    <span class="city-emoji" aria-hidden="true">🏞️</span>
+                    <span><strong>Bhopal</strong><small>Madhya Pradesh</small></span>
+                    <span class="city-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="city-card" data-city="Indore">
+                    <span class="city-emoji" aria-hidden="true">🌳</span>
+                    <span><strong>Indore</strong><small>Madhya Pradesh</small></span>
+                    <span class="city-arrow" aria-hidden="true">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- AIR CARE GUIDE -->
+        <section class="section section-alt" id="guide">
+            <div class="section-heading">
+                <span class="section-kicker">Practical guide</span>
+                <h2>Protect your indoor air</h2>
+                <p>When outdoor AQI rises, a few simple choices can make your home safer and more comfortable.</p>
+            </div>
+
+            <div class="guide-grid">
+                <article class="guide-card">
+                    <span class="guide-icon" aria-hidden="true">🪟</span>
+                    <h3>Ventilate wisely</h3>
+                    <p>Keep windows closed on high-pollution or smoky hours. Open them when outdoor air is visibly
+                        cleaner and the weather allows.</p>
+                </article>
+                <article class="guide-card">
+                    <span class="guide-icon" aria-hidden="true">🌬️</span>
+                    <h3>Use a HEPA purifier</h3>
+                    <p>A purifier with a true HEPA filter can reduce fine indoor particles. Match its clean-air delivery
+                        rate to the room size.</p>
+                </article>
+                <article class="guide-card">
+                    <span class="guide-icon" aria-hidden="true">🍃</span>
+                    <h3>Cut indoor sources</h3>
+                    <p>Avoid incense, mosquito coils, and indoor burning when possible. Wipe dust and use kitchen
+                        exhaust while cooking.</p>
+                </article>
+                <article class="guide-card">
+                    <span class="guide-icon" aria-hidden="true">🩺</span>
+                    <h3>Plan outdoor time</h3>
+                    <p>Shift vigorous exercise to cleaner hours. Children, older adults, and people with heart or lung
+                        conditions should take extra care.</p>
+                </article>
+            </div>
+
+            <div class="advisory-strip" aria-label="AQI category guide">
+                <div><span class="dot good"></span><strong>Good</strong><small>0–50 · Easy to breathe</small></div>
+                <div><span class="dot satisfactory"></span><strong>Satisfactory</strong><small>51–100 · Mostly fine
+                        for most people</small></div>
+                <div><span class="dot moderate"></span><strong>Moderate</strong><small>101–200 · Sensitive groups take
+                        care</small></div>
+                <div><span class="dot poor"></span><strong>Poor</strong><small>201–300 · Reduce prolonged outdoor
+                        exertion</small></div>
+                <div><span class="dot very-poor"></span><strong>Very poor</strong><small>301–400 · Limit outdoor
+                        exposure</small></div>
+                <div><span class="dot severe"></span><strong>Severe</strong><small>401–500 · Follow official health
+                        advice</small></div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section about-section" id="about">
+            <div class="about-card">
+                <div class="about-copy">
+                    <span class="section-kicker">About Bharat AI</span>
+                    <h2>Clearer air-quality information for everyone.</h2>
+                    <p>
+                        Bharat AI is an academic AI/ML project that makes air quality easier to understand. This
+                        browser dashboard offers a fast, public view of live model-based readings for Indian cities.
+                        The complete Streamlit application adds a live comparison dashboard, historical analysis,
+                        a trained machine-learning forecast engine, model insights, and a context-aware AI assistant.
+                    </p>
+                    <div class="about-actions">
+                        <a class="btn btn-primary" href="https://github.com/loknathworks/BharatAir" target="_blank"
+                            rel="noopener">
+                            View source on GitHub <span aria-hidden="true">↗</span>
+                        </a>
+                        <a class="btn btn-ghost"
+                            href="https://github.com/loknathworks/BharatAir#run-the-full-app">
+                            How to run the full app
+                        </a>
+                    </div>
+                </div>
+
+                <div class="about-facts">
+                    <div>
+                        <span>MODEL</span>
+                        <strong>Random Forest</strong>
+                        <small>0.9977 test R² · 1-hour horizon</small>
+                    </div>
+                    <div>
+                        <span>FORECAST</span>
+                        <strong>24h · 48h · 7 days</strong>
+                        <small>Recursive ML forecasts with uncertainty bands</small>
+                    </div>
+                    <div>
+                        <span>DATA</span>
+                        <strong>Open-Meteo</strong>
+                        <small>Air quality and weather · CAMS-based</small>
+                    </div>
+                    <div>
+                        <span>TEST SUITE</span>
+                        <strong>107 tests passing</strong>
+                        <small>Offline, no API key required</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a class="brand" href="#top" aria-label="Back to top">
+                    <img src="assets/bharat_ai_icon_1024.png" alt="" width="36" height="36">
+                    <span>Bharat<span class="brand-accent">AI</span></span>
+                </a>
+                <p>Cleaner air starts with clearer information.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#dashboard">Dashboard</a>
+                <a href="#forecast">Forecast</a>
+                <a href="#cities">Cities</a>
+                <a href="https://github.com/loknathworks/BharatAir" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+
+            <div class="footer-bottom">
+                <p><strong>Built by the Bharat AI team:</strong> Loknath Neupane, Anubhav Maurya, Vikash Kushwaha,
+                    Harshita Dwivedi, and Durgesh Rajput.</p>
+                <p>Air quality and weather data by <a href="https://open-meteo.com/" target="_blank"
+                        rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Not an official CPCB AQI service.
+                    © <span id="year">2026</span> Bharat AI · Educational project.</p>
+            </div>
         </div>
-
-        <div class="purifier-card">
-            <div class="purifier-icon">🧪</div>
-            <h3>Activated Carbon</h3>
-            <p>
-                Helps reduce many gases, unwanted
-                odours and VOCs.
-            </p>
-        </div>
-
-        <div class="purifier-card">
-            <div class="purifier-icon">🍃</div>
-            <h3>Pre-Filter</h3>
-            <p>
-                Captures larger particles such as dust,
-                hair and lint.
-            </p>
-        </div>
-
-        <div class="purifier-card">
-            <div class="purifier-icon">🏠</div>
-            <h3>Room Selection</h3>
-            <p>
-                Check CADR, room size, noise level
-                and replacement filter costs.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- HEALTH ADVISORY -->
-
-<section class="section health-section">
-
-    <div class="section-title">
-
-        <span>ENVIRONMENTAL AWARENESS</span>
-
-        <h2>Air Quality Health Advisory</h2>
-
-    </div>
-
-    <div class="health-grid">
-
-        <div class="health-card">
-            <h3>Good</h3>
-            <p>Air quality is generally satisfactory.</p>
-        </div>
-
-        <div class="health-card">
-            <h3>Satisfactory</h3>
-            <p>Unusually sensitive people may need to take care.</p>
-        </div>
-
-        <div class="health-card">
-            <h3>Moderate</h3>
-            <p>Sensitive people should consider reducing prolonged outdoor exertion.</p>
-        </div>
-
-        <div class="health-card">
-            <h3>Poor</h3>
-            <p>Reduce prolonged outdoor exertion, especially if sensitive.</p>
-        </div>
-
-        <div class="health-card">
-            <h3>Very Poor</h3>
-            <p>Limit outdoor exposure and follow official health advisories.</p>
-        </div>
-
-        <div class="health-card">
-            <h3>Severe</h3>
-            <p>Follow local authority guidance and avoid unnecessary outdoor exposure.</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ABOUT -->
-
-<section class="section about-section" id="about">
-
-    <h2>About BharatAir</h2>
-
-    <p>
-        BharatAir is an Indian air quality forecasting
-        and environmental awareness platform.
-
-        Its purpose is to provide information about
-        pollution levels, pollutant concentrations,
-        air quality forecasts and air purification.
-
-        The platform helps users understand environmental
-        conditions and make informed decisions.
-    </p>
-
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-    <h2>🌿 BharatAir</h2>
-
-    <p>Cleaner Air | Better Awareness | Healthier India</p>
-
-    <p>
-        Forecast data: Open-Meteo.
-        Not an official CPCB AQI service.
-    </p>
-
-    <p>© 2026 BharatAir | Educational Project</p>
-
-</footer>
-
-
-<script src="script.js"></script>
-
+    </footer>
 </body>
+
 </html>
