@@ -22,6 +22,20 @@
 
 <br/><br/>
 
+<a href="https://github.com/loknathworks/BharatAir/actions/workflows/deploy-pages.yml">
+  <img src="https://img.shields.io/github/actions/workflow/status/loknathworks/BharatAir/deploy-pages.yml?branch=main&style=flat-square&label=Pages%20deploy&logo=githubactions&logoColor=white" alt="GitHub Pages deployment status"/>
+</a>
+&nbsp;
+<a href="https://github.com/loknathworks/BharatAir/commits/main">
+  <img src="https://img.shields.io/github/last-commit/loknathworks/BharatAir/main?style=flat-square&label=last%20commit" alt="Last commit on main"/>
+</a>
+&nbsp;
+<a href="https://github.com/loknathworks/BharatAir">
+  <img src="https://img.shields.io/github/languages/top/loknathworks/BharatAir?style=flat-square" alt="Top programming language in the repository"/>
+</a>
+
+<br/><br/>
+
 **Live AQI dashboard** &nbsp;·&nbsp; **AI forecasting up to 7 days** &nbsp;·&nbsp; **12 Indian cities** &nbsp;·&nbsp; **AI assistant with DeepSeek + FAQ fallback**
 
 <sub>An academic AI/ML capstone project built with Python, Streamlit, scikit-learn and a lot of care for honest data.</sub>
